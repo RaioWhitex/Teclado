@@ -1,0 +1,166 @@
+/* ===================================================
+   Neumorphic Keyboard — keyboard.css
+=================================================== */
+
+:root {
+  --bg:          #dde1e7;
+  --surface:     #dde1e7;
+  --key-bg:      #e4e8ee;
+  --shadow-dark: #b8bec7;
+  --shadow-lite: #ffffff;
+  --text-key:    #6b7280;
+  --text-typed:  #4da3d4;
+  --text-cursor: #4da3d4;
+  --radius-key:  12px;
+  --font:        'Inter', sans-serif;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+}
+
+/* ===================================================
+   PANEL
+=================================================== */
+.keyboard-panel {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 28px 28px 30px;
+  width: min(880px, 96vw);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow:
+    10px 10px 24px var(--shadow-dark),
+    -10px -10px 24px var(--shadow-lite);
+}
+
+/* ===================================================
+   DISPLAY
+=================================================== */
+.display {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px 22px 22px;
+  min-height: 100px;
+  box-shadow:
+    inset 5px 5px 12px var(--shadow-dark),
+    inset -5px -5px 12px var(--shadow-lite);
+}
+
+.display-text {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--text-typed);
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  min-height: 1.6em;
+  word-break: break-all;
+}
+
+/* Blinking cursor */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--text-cursor);
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ===================================================
+   ROWS
+=================================================== */
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ===================================================
+   KEY
+=================================================== */
+.key {
+  background: var(--key-bg);
+  border: none;
+  border-radius: var(--radius-key);
+  width: 66px;
+  height: 60px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-key);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  outline: none;
+  transition: box-shadow 0.12s ease, transform 0.1s ease, color 0.15s;
+  box-shadow:
+    5px 5px 12px var(--shadow-dark),
+    -5px -5px 12px var(--shadow-lite);
+}
+
+.key:hover {
+  color: #4da3d4;
+}
+
+.key:active,
+.key.pressed {
+  box-shadow:
+    inset 4px 4px 10px var(--shadow-dark),
+    inset -4px -4px 10px var(--shadow-lite);
+  transform: scale(0.95);
+  color: #4da3d4;
+}
+
+/* Special keys */
+.key-backspace {
+  width: 90px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.key-space {
+  width: 100%;
+  max-width: 500px;
+  height: 56px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: #9ca3af;
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+@media (max-width: 640px) {
+  .keyboard-panel { padding: 18px 14px 20px; gap: 14px; }
+  .row            { gap: 6px; }
+  .key            { width: 46px; height: 48px; font-size: 0.78rem; border-radius: 9px; }
+  .key-backspace  { width: 62px; font-size: 0.7rem; }
+  .key-space      { max-width: 340px; height: 46px; }
+}
